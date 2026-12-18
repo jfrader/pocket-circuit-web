@@ -1,0 +1,43 @@
+services:
+  - type: web
+    name: coffee-touring-web
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    staticPublishPath: .
+    domains:
+      - coffeetouring.gurisitos.games
+    headers:
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
+      - path: /*
+        name: Cross-Origin-Embedder-Policy
+        value: require-corp
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /index.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.pck
+        name: Cache-Control
+        value: no-cache
+      - path: /index.wasm
+        name: Cache-Control
+        value: no-cache
+      - path: /index.audio.worklet.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.audio.position.worklet.js
+        name: Cache-Control
+        value: no-cache
+      - path: /icons/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
